@@ -9,9 +9,8 @@ from .pdf import split_ms, mark_label, graded
 
 DL = {1: "Foundation", 2: "Core", 3: "Standard", 4: "Hard", 5: "Stretch"}
 DG = {1: "grade E–D", 2: "grade C", 3: "grade B", 4: "grade A", 5: "grade A*"}
-LOGO = ('<svg viewBox="0 0 32 32" fill="none" stroke="#7fd1ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-        '<path d="M5 6h10v9a5 5 0 0 1-10 0z"/><path d="M17 12h10v9a5 5 0 0 1-10 0z"/><path d="M8 10h1M11 10h1M20 16h1M23 16h1"/>'
-        '<path d="M8 15q2 2 4 0M20 22q2-2 4 0"/></svg>')
+FAVICON = '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%238e2c48%22/%3E%3Cg transform=%22translate(4 4)%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222.1%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M2.8 3.5h9.4v6.6a4.7 4.7 0 0 1-9.4 0z%22/%3E%3Cpath d=%22M5.4 7.4h.01M9.6 7.4h.01%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M5.6 10.6c.9 1 2.3 1 3.2 0%22/%3E%3Cpath d=%22M14.6 9.6h6.6v6.4a4.7 4.7 0 0 1-9.4 0v-1.4%22/%3E%3Cpath d=%22M15.4 13.2h.01M18.6 13.2h.01%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M15.4 17.4c.9-1 2.3-1 3.2 0%22/%3E%3C/g%3E%3C/svg%3E">'
+LOGO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 3.5h9.4v6.6a4.7 4.7 0 0 1-9.4 0z"/><path d="M5.4 7.4h.01M9.6 7.4h.01" stroke-width="2.4"/><path d="M5.6 10.6c.9 1 2.3 1 3.2 0"/><path d="M14.6 9.6h6.6v6.4a4.7 4.7 0 0 1-9.4 0v-1.4"/><path d="M15.4 13.2h.01M18.6 13.2h.01" stroke-width="2.4"/><path d="M15.4 17.4c.9-1 2.3-1 3.2 0"/></svg>'  # subject icon, shared with the Stanley Studying Section hub
 SERIES_ORDER = ["JUN25", "JUN24", "JUN23", "JUN22", "NOV21", "NOV20", "JUN19", "JUN18", "JUN17", "SPEC2", "SPEC"]
 PAPER_NAME = {"1": "Component 1"}
 KATEX = ('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">'
@@ -49,7 +48,7 @@ def page(title, body, depth=0, active="", hero="", extra_head=""):
            ("technique.html", "Exam technique", "technique"),
            ("practice.html", "Quick-fire", "practice"), ("search.html", "Search", "search"), ("spec.html", "Specification", "spec")]
     links = "".join(f'<a href="{r}{u}" class="{"on" if k == active else ""}">{t}</a>' for u, t, k in nav)
-    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">{FAVICON}<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} · AQA A-level Drama and Theatre</title><link rel="stylesheet" href="{r}style.css">{KATEX}{extra_head}<script src="{r}app.js"></script><script src="/StanleyStudyingSection/account.js" defer></script></head>
 <body><header class="top"><div class="wrap"><a class="brand" href="{r}index.html">{LOGO}<span>AQA Drama and Theatre · 7262</span></a>
 <nav class="main">{links}<button class="tbtn" id="themebtn" title="Light / dark">◐</button></nav></div></header>
