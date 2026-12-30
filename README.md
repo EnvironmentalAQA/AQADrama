@@ -10,6 +10,7 @@ Section B extracts are linked in AQA's own Inserts.
 python tools/fetch_aqa.py                # Component 1 papers, Inserts, mark schemes, examiners' reports (all components), spec, set-play notes
 python tools/past.py --crops --pdfdata     # split every paper into questions (always pass both flags)
 python build.py --mocks 7                  # whole site (add --no-pdf for a fast HTML-only build)
+python tools/context.py                   # after build.py: re-cut the questions in data/context.json so each shows its own scenario / insert page
 ```
 
 Preview: the `aqadrama-site` launch configuration (port 8822).
