@@ -396,7 +396,22 @@ def regions(doc, start, stop, top_default=45, skip_blank=True):
     return out
 
 
-def render(doc, regs, path, x0=X0, x1=X1, zoom=1.5):
+def right_edge(doc, regs, x1):
+    """Some papers (specimens, and those without a "do not write" margin) print words past the usual column edge."""
+    for pn, ys, ye in regs:
+        page = doc[pn]
+        rows = {}
+        for w in page.get_text("words"):
+            if w[4].strip("_. "):
+                rows.setdefault(w[5:7], []).append(w)
+        for ws in rows.values():
+            if ys - 2 <= ws[0][1] < ye and min(w[0] for w in ws) < x1 < max(w[2] for w in ws) - 1:
+                x1 = min(max(w[2] for w in ws) + 4, page.rect.width - 15)
+    return x1
+
+
+def render(doc, regs, path, x0=X0, x1=None, zoom=1.5):
+    x1 = x1 or right_edge(doc, regs, X1)
     ims = []
     for pn, ys, ye in regs:
         page = doc[pn]
@@ -428,13 +443,14 @@ PX0, PX1 = 41, 537
 
 def print_regions_qp(doc, regs, ps):
     out = []
+    px1 = right_edge(doc, regs, PX1)
     for pn, ys, ye in regs:
         page = doc[pn]
         here = [(p["y"], p["part"]) for p in ps if p["page"] == pn and ys - 2 <= p["y"] < ye]
         labels = printimg.box_labels(page, here)
         blanks = [(l["x"] - 2, l["y"] - 1, l["x1"] + 2, l["y1"] + 1) for l in lines_of(page)
                   if ys < l["y"] < ye and re.search(r"Question \d+ continues on the next page", l["t"])]
-        out.append(printimg.region(page, PX0, PX1, ys, ye, labels, blanks))
+        out.append(printimg.region(page, PX0, px1, ys, ye, labels, blanks))
     return out
 
 
