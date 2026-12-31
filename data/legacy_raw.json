@@ -894,11 +894,7 @@
      161
     ],
     "ms_page": 5,
-    "ms_img": "L-DRAM1A-JUN15-01-ms.png",
-    "ms_size": [
-     689,
-     207
-    ]
+    "ms_img": null
    },
    {
     "id": "L-DRAM1A-JUN15-02",
@@ -923,11 +919,7 @@
      160
     ],
     "ms_page": 5,
-    "ms_img": "L-DRAM1A-JUN15-02-ms.png",
-    "ms_size": [
-     689,
-     181
-    ]
+    "ms_img": null
    },
    {
     "id": "L-DRAM1A-JUN15-03",
@@ -952,11 +944,7 @@
      162
     ],
     "ms_page": 5,
-    "ms_img": "L-DRAM1A-JUN15-03-ms.png",
-    "ms_size": [
-     689,
-     208
-    ]
+    "ms_img": null
    },
    {
     "id": "L-DRAM1A-JUN15-04",
@@ -981,11 +969,7 @@
      94
     ],
     "ms_page": 5,
-    "ms_img": "L-DRAM1A-JUN15-04-ms.png",
-    "ms_size": [
-     689,
-     174
-    ]
+    "ms_img": null
    }
   ]
  },
